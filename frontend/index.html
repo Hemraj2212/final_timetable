@@ -1,296 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>📅 Timetable Generator — MEAN Stack</title>
-<meta name="description" content="Smart Timetable Generator for Schools and Colleges. Built with MEAN Stack.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimetablePro — Smart School & College Timetable Generator</title>
+  <meta name="description" content="Smart, conflict-free timetable generator for schools and colleges.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- SIDEBAR NAV -->
-<nav class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <div class="logo-icon">⏱</div>
-    <span class="logo-text">TimaTable<span class="logo-accent">Pro</span></span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#" class="nav-item active" onclick="showPage('generator')" id="nav-generator">
-      <span class="nav-icon">⚡</span><span>Generator</span>
-    </a></li>
-    <li><a href="#" class="nav-item" onclick="showPage('saved')" id="nav-saved">
-      <span class="nav-icon">💾</span><span>Saved</span>
-    </a></li>
-    <li><a href="#" class="nav-item" onclick="showPage('about')" id="nav-about">
-      <span class="nav-icon">ℹ</span><span>About</span>
-    </a></li>
-  </ul>
-  <div class="sidebar-footer">
-    <div class="api-status" id="apiStatus">
-      <span class="status-dot" id="statusDot"></span>
-      <span id="statusText">Checking...</span>
-    </div>
-  </div>
-</nav>
-
-<!-- HAMBURGER -->
-<button class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</button>
-
-<!-- MAIN CONTENT -->
-<main class="main-content" id="mainContent">
-
-  <!-- ═══ PAGE: GENERATOR ═══ -->
-  <div id="page-generator" class="page active">
-
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-      <div class="hero-text">
-        <h1>📅 Smart Timetable Generator</h1>
-        <p>Create beautiful, conflict-free timetables for your institution in seconds.</p>
-      </div>
-      <div class="hero-steps">
-        <div class="step-dot active" id="dot1">1</div>
-        <div class="step-line"></div>
-        <div class="step-dot" id="dot2">2</div>
-        <div class="step-line"></div>
-        <div class="step-dot" id="dot3">3</div>
-        <div class="step-line"></div>
-        <div class="step-dot" id="dot4">4</div>
+  <!-- ═══════════════════════════════════════════
+     AUTH SCREEN (Login / Register)
+═══════════════════════════════════════════ -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="auth-brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#2563eb" />
+            <rect x="6" y="8.5" width="20" height="3" rx="1.5" fill="white" />
+            <rect x="6" y="14.5" width="20" height="3" rx="1.5" fill="#bfdbfe" />
+            <rect x="6" y="20.5" width="12" height="3" rx="1.5" fill="white" opacity="0.6" />
+          </svg>
+          <span class="auth-brand-name">Timetable<span style="color:#2563eb">Pro</span></span>
+        </div>
+        <h2 class="auth-left-title">Plan smarter.<br>Teach better.</h2>
+        <p class="auth-left-sub">Generate beautiful, conflict-free timetables for your school or college in minutes.</p>
+        <div class="auth-features">
+          <div class="auth-feat">✅ Instant timetable generation</div>
+          <div class="auth-feat">✅ Save &amp; access anytime</div>
+          <div class="auth-feat">✅ All classes &amp; divisions</div>
+          <div class="auth-feat">✅ Print-ready output</div>
+        </div>
+        <img src="login_illustration.png" alt="Timetable illustration" class="auth-illustration">
       </div>
     </div>
 
-    <!-- STEP TABS -->
-    <div class="step-tabs">
-      <button class="stab active" id="stab1" onclick="gotoStep(1)">🏫 Institution</button>
-      <button class="stab" id="stab2" onclick="gotoStep(2)">📚 Subjects</button>
-      <button class="stab" id="stab3" onclick="gotoStep(3)">👩‍🏫 Teachers</button>
-      <button class="stab" id="stab4" onclick="gotoStep(4)">⏰ Slots & Breaks</button>
-    </div>
+    <div class="auth-right">
+      <div class="auth-box">
 
-    <!-- ─── STEP 1: Institution ─── -->
-    <div class="glass-card step-panel active" id="step1">
-      <div class="card-header">
-        <div class="card-icon">🏫</div>
-        <div>
-          <h2>Institution Details</h2>
-          <p class="card-sub">Basic information about your school or college.</p>
+        <!-- ── Login Form ── -->
+        <div id="loginForm">
+          <div class="auth-box-header">
+            <h1 class="auth-box-title">Welcome back 👋</h1>
+            <p class="auth-box-sub">Login to access your timetables</p>
+          </div>
+          <div class="auth-error" id="loginError"></div>
+          <div class="auth-field">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" class="field-input" placeholder="you@school.com" autocomplete="email">
+          </div>
+          <div class="auth-field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" class="field-input" placeholder="••••••••"
+                autocomplete="current-password">
+              <button class="pw-toggle" onclick="togglePw('loginPassword', this)" type="button">👁</button>
+            </div>
+          </div>
+          <button class="auth-btn" id="loginBtn" onclick="doLogin()">Sign In</button>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="switchAuth('register')">Create one →</a>
+          </p>
         </div>
-      </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>Institution Type</label>
-          <select id="instType" onchange="updateLabel()">
-            <option value="School">School</option>
-            <option value="College">College</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="instNameLabel">School/College Name</label>
-          <input type="text" id="schoolName" placeholder="e.g. St. Mary's School">
-        </div>
-        <div class="field">
-          <label>Academic Year</label>
-          <input type="text" id="acadYear" value="2025-26">
-        </div>
-        <div class="field">
-          <label>Working Days/Week</label>
-          <select id="workDays">
-            <option value="5">5 days (Mon–Fri)</option>
-            <option value="6" selected>6 days (Mon–Sat)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Number of Classes</label>
-          <input type="number" id="numClasses" value="3" min="1" max="12">
-        </div>
-        <div class="field">
-          <label>Divisions per Class</label>
-          <input type="number" id="numDivs" value="2" min="1" max="8">
-        </div>
-        <div class="field">
-          <label>Students per Division</label>
-          <input type="number" id="numStudents" value="40" min="10" max="80">
-        </div>
-        <div class="field">
-          <label>Starting Classroom No.</label>
-          <input type="number" id="startRoom" value="101" min="1" max="999">
-        </div>
-      </div>
-      <div class="card-footer">
-        <button class="btn btn-primary" onclick="gotoStep(2)">Next: Subjects →</button>
-      </div>
-    </div>
 
-    <!-- ─── STEP 2: Subjects ─── -->
-    <div class="glass-card step-panel" id="step2">
-      <div class="card-header">
-        <div class="card-icon">📚</div>
-        <div>
-          <h2>Subjects</h2>
-          <p class="card-sub">Set how many periods per week each subject needs.</p>
+        <!-- ── Register Form ── -->
+        <div id="registerForm" style="display:none">
+          <div class="auth-box-header">
+            <h1 class="auth-box-title">Create account 🎓</h1>
+            <p class="auth-box-sub">Join TimetablePro — it's completely free!</p>
+          </div>
+          <div class="auth-error" id="registerError"></div>
+          <div class="auth-field">
+            <label>Full Name</label>
+            <input type="text" id="regName" class="field-input" placeholder="e.g. Ramesh Sharma">
+          </div>
+          <div class="auth-field">
+            <label>Email Address</label>
+            <input type="email" id="regEmail" class="field-input" placeholder="you@school.com">
+          </div>
+          <div class="auth-field">
+            <label>Password <small>(min 6 characters)</small></label>
+            <div class="pw-wrap">
+              <input type="password" id="regPassword" class="field-input" placeholder="••••••••">
+              <button class="pw-toggle" onclick="togglePw('regPassword', this)" type="button">👁</button>
+            </div>
+          </div>
+          <button class="auth-btn" id="registerBtn" onclick="doRegister()">Create Account</button>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="switchAuth('login')">Sign in →</a></p>
         </div>
-      </div>
-      <div class="list-labels">
-        <span class="ll-name">Subject Name</span>
-        <span class="ll-pw">Periods/Week</span>
-      </div>
-      <div id="subjectList"></div>
-      <button class="btn-add" onclick="addSubject()">+ Add Subject</button>
-      <div class="card-footer">
-        <button class="btn btn-ghost" onclick="gotoStep(1)">← Back</button>
-        <button class="btn btn-primary" onclick="gotoStep(3)">Next: Teachers →</button>
-      </div>
-    </div>
 
-    <!-- ─── STEP 3: Teachers ─── -->
-    <div class="glass-card step-panel" id="step3">
-      <div class="card-header">
-        <div class="card-icon">👩‍🏫</div>
-        <div>
-          <h2>Teachers</h2>
-          <p class="card-sub">Assign one teacher per subject.</p>
-        </div>
       </div>
-      <div class="list-labels">
-        <span class="ll-name">Teacher Name</span>
-        <span class="ll-name">Subject</span>
-      </div>
-      <div id="teacherList"></div>
-      <button class="btn-add" onclick="addTeacher()">+ Add Teacher</button>
-      <div class="card-footer">
-        <button class="btn btn-ghost" onclick="gotoStep(2)">← Back</button>
-        <button class="btn btn-primary" onclick="gotoStep(4)">Next: Slots & Breaks →</button>
-      </div>
-    </div>
-
-    <!-- ─── STEP 4: Slots & Breaks ─── -->
-    <div class="glass-card step-panel" id="step4">
-      <div class="card-header">
-        <div class="card-icon">⏰</div>
-        <div>
-          <h2>Time Slots & Breaks</h2>
-          <p class="card-sub">Define periods and breaks for your school day.</p>
-        </div>
-      </div>
-      <div class="sec-title">📋 Periods</div>
-      <div id="slotList"></div>
-      <button class="btn-add" onclick="addSlot()">+ Add Period</button>
-      <div class="sec-title" style="margin-top:20px">☕ Breaks</div>
-      <div id="breakList"></div>
-      <button class="btn-add btn-add-brk" onclick="addBreak()">+ Add Break</button>
-      <div class="card-footer">
-        <button class="btn btn-ghost" onclick="gotoStep(3)">← Back</button>
-        <button class="btn btn-generate" onclick="generate()">⚡ Generate Timetable!</button>
-      </div>
-    </div>
-
-    <!-- LOADING -->
-    <div class="glass-card step-panel" id="stepLoading" style="text-align:center;padding:60px 20px">
-      <div class="big-spinner"></div>
-      <h2 style="color:var(--accent);margin:20px 0 8px">Generating...</h2>
-      <p style="color:var(--text-muted)">Building your perfect timetable 🚀</p>
-    </div>
-
-    <!-- OUTPUT -->
-    <div id="stepOutput" class="step-panel" style="display:none">
-      <div class="output-header">
-        <div>
-          <h2 id="outTitle" style="font-size:22px;font-weight:700"></h2>
-          <p id="outSub" style="color:var(--text-muted);font-size:13px;margin-top:4px"></p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-ghost" onclick="resetAll()">↺ New</button>
-          <button class="btn btn-save" id="btnSave" onclick="saveTimetable()">💾 Save</button>
-          <button class="btn btn-primary" onclick="window.print()">🖨 Print</button>
-        </div>
-      </div>
-
-      <!-- Load Panel -->
-      <div class="glass-card" style="margin-bottom:20px">
-        <h3 class="panel-title">📊 Subject Load per Week</h3>
-        <div class="load-grid" id="loadGrid"></div>
-      </div>
-
-      <!-- Division tabs -->
-      <div class="glass-card">
-        <div class="div-tabs" id="divTabs"></div>
-        <div class="room-info-box" id="roomInfo"></div>
-        <div class="tt-scroll">
-          <table id="ttTable"></table>
-        </div>
-        <p class="scroll-hint">← Scroll to see all days →</p>
-      </div>
-    </div>
-
-  </div><!-- /page-generator -->
-
-  <!-- ═══ PAGE: SAVED ═══ -->
-  <div id="page-saved" class="page">
-    <div class="hero-banner" style="background:linear-gradient(135deg,#1e3a5f,#2d6a9f)">
-      <div class="hero-text">
-        <h1>💾 Saved Timetables</h1>
-        <p>All your timetables stored in MongoDB database.</p>
-      </div>
-    </div>
-    <div id="savedList" class="saved-grid">
-      <div class="loading-saved">Loading...</div>
     </div>
   </div>
 
-  <!-- ═══ PAGE: ABOUT ═══ -->
-  <div id="page-about" class="page">
-    <div class="hero-banner" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)">
-      <div class="hero-text">
-        <h1>ℹ About TimetablePro</h1>
-        <p>Built with the MEAN Stack — MongoDB, Express, Angular (style), Node.js</p>
-      </div>
-    </div>
-    <div class="about-grid">
-      <div class="glass-card about-card">
-        <div class="about-icon">🍃</div>
-        <h3>MongoDB</h3>
-        <p>All timetables, subjects, and teacher data are stored in MongoDB — a powerful NoSQL database that handles flexible schemas perfectly.</p>
-      </div>
-      <div class="glass-card about-card">
-        <div class="about-icon">⚡</div>
-        <h3>Express.js</h3>
-        <p>RESTful API backend built on Express.js with full CRUD routes for timetables, subjects, and teachers. Runs on Node.js.</p>
-      </div>
-      <div class="glass-card about-card">
-        <div class="about-icon">🔺</div>
-        <h3>Angular (Style)</h3>
-        <p>Component-driven single-page frontend with reactive state, dynamic forms, and real-time timetable generation logic.</p>
-      </div>
-      <div class="glass-card about-card">
-        <div class="about-icon">🐳</div>
-        <h3>Docker</h3>
-        <p>Fully containerized with Docker Compose. Three services: MongoDB, Express API, and Nginx-served frontend — one command to run all.</p>
-      </div>
-    </div>
-    <div class="glass-card" style="max-width:700px;margin:0 auto">
-      <h3 class="panel-title">🔗 API Endpoints</h3>
-      <table class="api-table">
-        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td><span class="badge-get">GET</span></td><td>/api/health</td><td>Health check</td></tr>
-          <tr><td><span class="badge-get">GET</span></td><td>/api/timetables</td><td>All timetables</td></tr>
-          <tr><td><span class="badge-post">POST</span></td><td>/api/timetables</td><td>Save timetable</td></tr>
-          <tr><td><span class="badge-get">GET</span></td><td>/api/timetables/:id</td><td>Single timetable</td></tr>
-          <tr><td><span class="badge-del">DELETE</span></td><td>/api/timetables/:id</td><td>Delete timetable</td></tr>
-          <tr><td><span class="badge-get">GET</span></td><td>/api/subjects</td><td>All subjects</td></tr>
-          <tr><td><span class="badge-get">GET</span></td><td>/api/teachers</td><td>All teachers</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <!-- ═══════════════════════════════════════════
+     MAIN APP (shown after login)
+═══════════════════════════════════════════ -->
+  <div id="appWrap" style="display:none">
 
-</main>
+    <!-- TOP NAVBAR -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand" onclick="showPage('home')">
+          <div class="brand-logo">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <rect width="30" height="30" rx="9" fill="#2563eb" />
+              <rect x="6" y="8" width="18" height="2.5" rx="1.25" fill="white" />
+              <rect x="6" y="13.75" width="18" height="2.5" rx="1.25" fill="#bfdbfe" />
+              <rect x="6" y="19.5" width="11" height="2.5" rx="1.25" fill="white" opacity="0.55" />
+            </svg>
+          </div>
+          <span class="brand-name">Timetable<span class="brand-accent">Pro</span></span>
+        </div>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
+        <nav class="topnav" id="topnav">
+          <a href="#" class="tnav-link active" onclick="showPage('home')" id="tn-home">Home</a>
+          <a href="#" class="tnav-link" onclick="showPage('generator')" id="tn-generator">Generator</a>
+          <a href="#" class="tnav-link" onclick="showPage('saved')" id="tn-saved">Saved</a>
+          <a href="#" class="tnav-link" onclick="showPage('about')" id="tn-about">About</a>
+        </nav>
 
-<script src="app.js"></script>
+        <div class="topbar-right">
+          <span class="api-pill" id="apiPill">
+            <span class="pill-dot" id="pillDot"></span>
+            <span id="pillText">Connecting…</span>
+          </span>
+          <!-- User avatar / logout -->
+          <div class="user-pill" id="userPill">
+            <div class="user-avatar" id="userAvatar">?</div>
+            <span id="userName" class="user-name">User</span>
+            <button class="logout-btn" onclick="doLogout()" title="Logout">⏏</button>
+          </div>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#" onclick="showPage('home');closeMobileNav()" class="mnav-link">🏠 Home</a>
+      <a href="#" onclick="showPage('generator');closeMobileNav()" class="mnav-link">⚡ Generator</a>
+      <a href="#" onclick="showPage('saved');closeMobileNav()" class="mnav-link">💾 Saved</a>
+      <a href="#" onclick="showPage('about');closeMobileNav()" class="mnav-link">ℹ️ About</a>
+      <a href="#" onclick="doLogout()" class="mnav-link" style="color:#ef4444">⏏ Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrap" id="mainWrap">
+
+      <!-- ═══ HOME PAGE ════════════════════════════════════ -->
+      <section id="page-home" class="page active">
+
+        <!-- Hero -->
+        <div class="hero-section">
+          <div class="hero-bg-img"></div>
+          <div class="blob blob-1"></div>
+          <div class="blob blob-2"></div>
+          <div class="blob blob-3"></div>
+          <div class="hero-inner">
+            <div class="hero-content">
+              <div class="hero-badge">✨ Smart &amp; Fast Scheduling</div>
+              <h1 class="hero-title">
+                Create Your Perfect<br>
+                <span class="highlight">Timetable</span> in Minutes
+              </h1>
+              <p class="hero-sub">
+                Build beautiful, conflict-free timetables for schools and colleges.
+                Save, print, and share — all from one simple dashboard.
+              </p>
+              <div class="hero-ctas">
+                <button class="btn-hero-primary" onclick="showPage('generator')">⚡ Generate Timetable</button>
+                <button class="btn-hero-outline" onclick="showPage('saved')">💾 View Saved</button>
+              </div>
+              <div class="hero-stats">
+                <div class="stat-item"><strong>Free</strong><span>Forever</span></div>
+                <div class="stat-div"></div>
+                <div class="stat-item"><strong>Fast</strong><span>Generation</span></div>
+                <div class="stat-div"></div>
+                <div class="stat-item"><strong>∞</strong><span>Timetables</span></div>
+              </div>
+            </div>
+            <div class="hero-image">
+              <div class="hero-img-frame">
+                <img src="hero_banner.png" alt="Timetable illustration" class="hero-img">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features-section">
+          <div class="features-bg-img"></div>
+          <div class="features-inner">
+            <div class="section-label">Why Choose Us?</div>
+            <h2 class="section-title">Everything you need to schedule smarter</h2>
+            <div class="features-grid">
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#eff6ff;color:#2563eb">📅</div>
+                <h3>Auto Generation</h3>
+                <p>Assign subjects and teachers without conflicts — instantly.</p>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#f0fdf4;color:#16a34a">💾</div>
+                <h3>Cloud Storage</h3>
+                <p>Timetables saved securely. Access from anywhere, anytime.</p>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#fef9c3;color:#ca8a04">🖨️</div>
+                <h3>Print Ready</h3>
+                <p>One-click print generates a clean, formatted timetable sheet.</p>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#fdf2f8;color:#9333ea">📱</div>
+                <h3>Fully Responsive</h3>
+                <p>Works perfectly on desktop, tablet, and mobile.</p>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#fff7ed;color:#ea580c">🏫</div>
+                <h3>Schools &amp; Colleges</h3>
+                <p>Supports custom periods, breaks, and room assignments.</p>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon" style="background:#f0f9ff;color:#0284c7">🔒</div>
+                <h3>Secure &amp; Private</h3>
+                <p>Each user sees only their own timetables. Fully authenticated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-section">
+          <div class="section-label">How It Works</div>
+          <h2 class="section-title">4 Simple Steps</h2>
+          <div class="steps-row">
+            <div class="how-step">
+              <div class="step-num">01</div>
+              <div class="step-icon">🏫</div>
+              <h4>Institution</h4>
+              <p>Enter school/college name, year, and class details.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="how-step">
+              <div class="step-num">02</div>
+              <div class="step-icon">📚</div>
+              <h4>Subjects</h4>
+              <p>Add subjects with periods required per week.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="how-step">
+              <div class="step-num">03</div>
+              <div class="step-icon">👩‍🏫</div>
+              <h4>Teachers</h4>
+              <p>Assign teachers to subjects for full scheduling.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="how-step">
+              <div class="step-num">04</div>
+              <div class="step-icon">⚡</div>
+              <h4>Generate!</h4>
+              <p>Set slots &amp; breaks, click Generate — done!</p>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:44px">
+            <button class="btn-hero-primary" onclick="showPage('generator')">Start Generating Now →</button>
+          </div>
+        </div>
+
+        <!-- Stats Banner -->
+        <div class="banner-section">
+          <div class="banner-bg"></div>
+          <div class="banner-inner">
+            <div class="banner-stat">
+              <div class="bstat-num">100+</div>
+              <div class="bstat-label">Schools &amp; Colleges</div>
+            </div>
+            <div class="banner-divider"></div>
+            <div class="banner-stat">
+              <div class="bstat-num">5,000+</div>
+              <div class="bstat-label">Timetables Created</div>
+            </div>
+            <div class="banner-divider"></div>
+            <div class="banner-stat">
+              <div class="bstat-num">0</div>
+              <div class="bstat-label">Scheduling Conflicts</div>
+            </div>
+            <div class="banner-divider"></div>
+            <div class="banner-stat">
+              <div class="bstat-num">Free</div>
+              <div class="bstat-label">Always Free to Use</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══ GENERATOR PAGE ════════════════════════════════ -->
+      <section id="page-generator" class="page">
+        <div class="page-header">
+          <div class="page-header-content">
+            <div class="ph-icon">⚡</div>
+            <div>
+              <h1 class="ph-title">Timetable Generator</h1>
+              <p class="ph-sub">Fill in the details below to create your perfect timetable.</p>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-step active" id="pb1">
+              <div class="pb-circle">1</div>
+              <div class="pb-label">Institution</div>
+            </div>
+            <div class="pb-line" id="pbl1"></div>
+            <div class="pb-step" id="pb2">
+              <div class="pb-circle">2</div>
+              <div class="pb-label">Subjects</div>
+            </div>
+            <div class="pb-line" id="pbl2"></div>
+            <div class="pb-step" id="pb3">
+              <div class="pb-circle">3</div>
+              <div class="pb-label">Teachers</div>
+            </div>
+            <div class="pb-line" id="pbl3"></div>
+            <div class="pb-step" id="pb4">
+              <div class="pb-circle">4</div>
+              <div class="pb-label">Slots</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-tabs-bar">
+          <button class="stab active" id="stab1" onclick="gotoStep(1)">🏫 Institution</button>
+          <button class="stab" id="stab2" onclick="gotoStep(2)">📚 Subjects</button>
+          <button class="stab" id="stab3" onclick="gotoStep(3)">👩‍🏫 Teachers</button>
+          <button class="stab" id="stab4" onclick="gotoStep(4)">⏰ Slots &amp; Breaks</button>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="form-card step-panel active" id="step1">
+          <div class="fc-header">
+            <div class="fc-icon">🏫</div>
+            <div>
+              <h2 class="fc-title">Institution Details</h2>
+              <p class="fc-sub">Basic information about your school or college.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group"><label class="field-label">Institution Type</label><select id="instType"
+                class="field-input" onchange="updateLabel()">
+                <option value="School">🏫 School</option>
+                <option value="College">🎓 College</option>
+              </select></div>
+            <div class="field-group"><label class="field-label" id="instNameLabel">School / College Name</label><input
+                type="text" id="schoolName" class="field-input" placeholder="e.g. St. Mary's Higher Secondary School">
+            </div>
+            <div class="field-group"><label class="field-label">Academic Year</label><input type="text" id="acadYear"
+                class="field-input" value="2025-26"></div>
+            <div class="field-group"><label class="field-label">Working Days / Week</label><select id="workDays"
+                class="field-input">
+                <option value="5">5 days (Mon – Fri)</option>
+                <option value="6" selected>6 days (Mon – Sat)</option>
+              </select></div>
+            <div class="field-group"><label class="field-label">Number of Classes</label><input type="number"
+                id="numClasses" class="field-input" value="3" min="1" max="12"></div>
+            <div class="field-group"><label class="field-label">Divisions per Class</label><input type="number"
+                id="numDivs" class="field-input" value="2" min="1" max="8"></div>
+            <div class="field-group"><label class="field-label">Students per Division</label><input type="number"
+                id="numStudents" class="field-input" value="40" min="10" max="80"></div>
+            <div class="field-group"><label class="field-label">Starting Classroom No.</label><input type="number"
+                id="startRoom" class="field-input" value="101" min="1" max="999"></div>
+          </div>
+          <div class="fc-footer"><button class="btn btn-primary" onclick="gotoStep(2)">Next: Subjects →</button></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-card step-panel" id="step2">
+          <div class="fc-header">
+            <div class="fc-icon">📚</div>
+            <div>
+              <h2 class="fc-title">Subjects</h2>
+              <p class="fc-sub">Set how many periods per week each subject requires.</p>
+            </div>
+          </div>
+          <div class="list-header"><span style="flex:2">Subject Name</span><span
+              style="flex:1;text-align:center">Periods/Week</span><span style="width:40px"></span></div>
+          <div id="subjectList"></div>
+          <button class="btn-add" onclick="addSubject()">+ Add Subject</button>
+          <div class="fc-footer"><button class="btn btn-ghost" onclick="gotoStep(1)">← Back</button><button
+              class="btn btn-primary" onclick="gotoStep(3)">Next: Teachers →</button></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-card step-panel" id="step3">
+          <div class="fc-header">
+            <div class="fc-icon">👩‍🏫</div>
+            <div>
+              <h2 class="fc-title">Teachers</h2>
+              <p class="fc-sub">Assign one teacher per subject.</p>
+            </div>
+          </div>
+          <div class="list-header"><span style="flex:2">Teacher Name</span><span style="flex:2">Subject</span><span
+              style="width:40px"></span></div>
+          <div id="teacherList"></div>
+          <button class="btn-add" onclick="addTeacher()">+ Add Teacher</button>
+          <div class="fc-footer"><button class="btn btn-ghost" onclick="gotoStep(2)">← Back</button><button
+              class="btn btn-primary" onclick="gotoStep(4)">Next: Slots &amp; Breaks →</button></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="form-card step-panel" id="step4">
+          <div class="fc-header">
+            <div class="fc-icon">⏰</div>
+            <div>
+              <h2 class="fc-title">Time Slots &amp; Breaks</h2>
+              <p class="fc-sub">Define periods and breaks for your school day.</p>
+            </div>
+          </div>
+          <div class="sec-title">📋 Periods</div>
+          <div id="slotList"></div>
+          <button class="btn-add" onclick="addSlot()">+ Add Period</button>
+          <div class="sec-title" style="margin-top:24px">☕ Breaks</div>
+          <div id="breakList"></div>
+          <button class="btn-add btn-add-break" onclick="addBreak()">+ Add Break</button>
+          <div class="fc-footer">
+            <button class="btn btn-ghost" onclick="gotoStep(3)">← Back</button>
+            <button class="btn btn-generate" onclick="generate()">⚡ Generate Timetable!</button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="form-card step-panel loading-panel" id="stepLoading" style="display:none">
+          <div class="big-loader"></div>
+          <h2 style="color:#2563eb;margin:24px 0 8px">Generating Timetable…</h2>
+          <p style="color:#64748b">Building your perfect schedule ⚡</p>
+        </div>
+
+        <!-- Output -->
+        <div id="stepOutput" class="step-panel" style="display:none">
+          <div class="output-top-bar">
+            <div>
+              <h2 id="outTitle" class="out-title"></h2>
+              <p id="outSub" class="out-sub"></p>
+            </div>
+            <div class="output-actions">
+              <button class="btn btn-ghost" onclick="resetAll()">↺ New</button>
+              <button class="btn btn-save" id="btnSave" onclick="saveTimetable()">💾 Save</button>
+              <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+            </div>
+          </div>
+          <div class="form-card" style="margin-bottom:20px">
+            <h3 class="panel-title">📊 Subject Load per Week</h3>
+            <div class="load-grid" id="loadGrid"></div>
+          </div>
+          <div class="form-card">
+            <div class="div-tabs" id="divTabs"></div>
+            <div class="room-badge" id="roomInfo"></div>
+            <div class="tt-scroll">
+              <table id="ttTable" class="tt-table"></table>
+            </div>
+            <p class="scroll-hint">← Swipe to see all days →</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SAVED PAGE ════════════════════════════════════ -->
+      <section id="page-saved" class="page">
+        <div class="page-header" style="background:linear-gradient(135deg,#1e40af 0%,#3b82f6 100%)">
+          <div class="page-header-content">
+            <div class="ph-icon">💾</div>
+            <div>
+              <h1 class="ph-title">Saved Timetables</h1>
+              <p class="ph-sub">Your timetables — always saved, never lost.</p>
+            </div>
+          </div>
+        </div>
+        <div class="saved-toolbar">
+          <input type="text" id="savedSearch" class="field-input" placeholder="🔍 Search by institution name…"
+            oninput="filterSaved()" style="max-width:360px">
+          <button class="btn btn-primary" onclick="loadSaved()">🔄 Refresh</button>
+        </div>
+        <div id="savedList" class="saved-grid">
+          <div class="empty-state">
+            <div class="empty-icon">⏳</div>
+            <p>Loading…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ABOUT PAGE ════════════════════════════════════ -->
+      <section id="page-about" class="page">
+        <div class="page-header" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%)">
+          <div class="page-header-content">
+            <div class="ph-icon">ℹ️</div>
+            <div>
+              <h1 class="ph-title">About TimetablePro</h1>
+              <p class="ph-sub">A smart, secure, easy-to-use timetable solution.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-section">
+          <div class="about-cards">
+            <div class="about-card">
+              <div class="about-card-icon" style="background:#eff6ff;color:#2563eb">📅</div>
+              <h3>Auto Generation</h3>
+              <p>Conflict-free timetables generated automatically for all classes and divisions.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon" style="background:#f0fdf4;color:#16a34a">💾</div>
+              <h3>Persistent Storage</h3>
+              <p>Saved to database — access your timetables anytime, even after restart.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon" style="background:#fce4ec;color:#e11d48">🔐</div>
+              <h3>Secure Login</h3>
+              <p>JWT-based authentication — each user sees only their own data.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon" style="background:#fff7ed;color:#ea580c">🔗</div>
+              <h3>REST API</h3>
+              <p>Full-featured backend API with CRUD operations for all timetable data.</p>
+            </div>
+          </div>
+          <div class="form-card" style="max-width:720px;margin:0 auto 40px">
+            <h3 class="panel-title">🔗 API Endpoints</h3>
+            <div class="tt-scroll">
+              <table class="api-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Auth</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge-post">POST</span></td>
+                    <td>/api/auth/register</td>
+                    <td>–</td>
+                    <td>Create account</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-post">POST</span></td>
+                    <td>/api/auth/login</td>
+                    <td>–</td>
+                    <td>Login</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-get">GET</span></td>
+                    <td>/api/auth/me</td>
+                    <td>🔒</td>
+                    <td>Current user</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-get">GET</span></td>
+                    <td>/api/timetables</td>
+                    <td>🔒</td>
+                    <td>My timetables</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-post">POST</span></td>
+                    <td>/api/timetables</td>
+                    <td>🔒</td>
+                    <td>Save timetable</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-del">DELETE</span></td>
+                    <td>/api/timetables/:id</td>
+                    <td>🔒</td>
+                    <td>Delete timetable</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2025 <strong>TimetablePro</strong> — Made with ❤️ for Schools &amp; Colleges</p>
+    </footer>
+
+  </div><!-- /appWrap -->
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
 </body>
+
 </html>

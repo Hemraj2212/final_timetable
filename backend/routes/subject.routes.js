@@ -1,32 +1,24 @@
+// ============================================================
+//  Subject Routes — uses Controller
+// ============================================================
 const express = require('express');
 const router = express.Router();
-const Subject = require('../models/Subject');
+const {
+  getAllSubjects,
+  getSubjectById,
+  createSubject,
+  updateSubject,
+  deleteSubject
+} = require('../controllers/subjectController');
+const { validateSubject } = require('../middleware/validate');
 
-router.get('/', async (req, res) => {
-  try {
-    const subjects = await Subject.find().sort({ name: 1 });
-    res.json({ success: true, data: subjects });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
+router.route('/')
+  .get(getAllSubjects)
+  .post(validateSubject, createSubject);
 
-router.post('/', async (req, res) => {
-  try {
-    const subject = await Subject.create(req.body);
-    res.status(201).json({ success: true, data: subject });
-  } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
-  }
-});
-
-router.delete('/:id', async (req, res) => {
-  try {
-    await Subject.findByIdAndDelete(req.params.id);
-    res.json({ success: true, message: 'Subject deleted' });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
+router.route('/:id')
+  .get(getSubjectById)
+  .put(validateSubject, updateSubject)
+  .delete(deleteSubject);
 
 module.exports = router;
