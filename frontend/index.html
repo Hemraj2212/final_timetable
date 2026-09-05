@@ -123,6 +123,7 @@
         <nav class="topnav" id="topnav">
           <a href="#" class="tnav-link active" onclick="showPage('home')" id="tn-home">Home</a>
           <a href="#" class="tnav-link" onclick="showPage('generator')" id="tn-generator">Generator</a>
+          <a href="#" class="tnav-link" onclick="showPage('ai')" id="tn-ai" style="background:#e0e7ff;color:#4f46e5;font-weight:700">🤖 AI Assistant</a>
           <a href="#" class="tnav-link" onclick="showPage('saved')" id="tn-saved">Saved</a>
           <a href="#" class="tnav-link" onclick="showPage('about')" id="tn-about">About</a>
         </nav>
@@ -347,38 +348,80 @@
         <!-- Step 1 -->
         <div class="form-card step-panel active" id="step1">
           <div class="fc-header">
-            <div class="fc-icon">🏫</div>
+            <div class="fc-icon">🏛️</div>
             <div>
-              <h2 class="fc-title">Institution Details</h2>
-              <p class="fc-sub">Basic information about your school or college.</p>
+              <h2 class="fc-title">College & Department Details</h2>
+              <p class="fc-sub">Set up institution, department, semester, and classroom structure.</p>
             </div>
           </div>
           <div class="form-grid">
-            <div class="field-group"><label class="field-label">Institution Type</label><select id="instType"
-                class="field-input" onchange="updateLabel()">
-                <option value="School">🏫 School</option>
-                <option value="College">🎓 College</option>
-              </select></div>
-            <div class="field-group"><label class="field-label" id="instNameLabel">School / College Name</label><input
-                type="text" id="schoolName" class="field-input" placeholder="e.g. St. Mary's Higher Secondary School">
+            <div class="field-group">
+              <label class="field-label">Institution Type</label>
+              <select id="instType" class="field-input" onchange="updateLabel()">
+                <option value="College" selected>🎓 College / University</option>
+                <option value="School">🏫 High School</option>
+              </select>
             </div>
-            <div class="field-group"><label class="field-label">Academic Year</label><input type="text" id="acadYear"
-                class="field-input" value="2025-26"></div>
-            <div class="field-group"><label class="field-label">Working Days / Week</label><select id="workDays"
-                class="field-input">
-                <option value="5">5 days (Mon – Fri)</option>
-                <option value="6" selected>6 days (Mon – Sat)</option>
-              </select></div>
-            <div class="field-group"><label class="field-label">Number of Classes</label><input type="number"
-                id="numClasses" class="field-input" value="3" min="1" max="12"></div>
-            <div class="field-group"><label class="field-label">Divisions per Class</label><input type="number"
-                id="numDivs" class="field-input" value="2" min="1" max="8"></div>
-            <div class="field-group"><label class="field-label">Students per Division</label><input type="number"
-                id="numStudents" class="field-input" value="40" min="10" max="80"></div>
-            <div class="field-group"><label class="field-label">Starting Classroom No.</label><input type="number"
-                id="startRoom" class="field-input" value="101" min="1" max="999"></div>
+            <div class="field-group">
+              <label class="field-label" id="instNameLabel">College / Institute Name</label>
+              <input type="text" id="schoolName" class="field-input" placeholder="e.g. St. Xavier's Institute of Engineering & Technology" value="Indian Institute of Technology & Management">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Department / Branch</label>
+              <select id="deptName" class="field-input">
+                <option value="Computer Engineering" selected>💻 Computer Engineering & Computer Science</option>
+                <option value="Artificial Intelligence & Data Science">🤖 Artificial Intelligence & Data Science</option>
+                <option value="Information Technology">🌐 Information Technology</option>
+                <option value="Electronics & Telecommunication">⚡ Electronics & Telecommunication</option>
+                <option value="Mechanical Engineering">⚙️ Mechanical Engineering</option>
+                <option value="Civil Engineering">🏗️ Civil Engineering</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Academic Semester / Term</label>
+              <select id="semName" class="field-input">
+                <option value="Semester III (Second Year)">Semester III (Second Year)</option>
+                <option value="Semester V (Third Year)" selected>Semester V (Third Year)</option>
+                <option value="Semester VII (Final Year)">Semester VII (Final Year)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Academic Year</label>
+              <input type="text" id="acadYear" class="field-input" value="2025-26">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Working Days / Week</label>
+              <select id="workDays" class="field-input">
+                <option value="5">5 Days (Mon – Fri)</option>
+                <option value="6" selected>6 Days (Mon – Sat)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Number of Classes / Years</label>
+              <input type="number" id="numClasses" class="field-input" value="3" min="1" max="8">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Divisions per Class</label>
+              <input type="number" id="numDivs" class="field-input" value="2" min="1" max="8">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Practical Lab Batches per Division</label>
+              <select id="numBatches" class="field-input">
+                <option value="2">2 Batches (B1, B2)</option>
+                <option value="3" selected>3 Batches (B1, B2, B3)</option>
+                <option value="4">4 Batches (B1, B2, B3, B4)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Students per Division</label>
+              <input type="number" id="numStudents" class="field-input" value="60" min="10" max="120">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Starting Lecture Hall / Room No.</label>
+              <input type="number" id="startRoom" class="field-input" value="301" min="1" max="999">
+            </div>
           </div>
-          <div class="fc-footer"><button class="btn btn-primary" onclick="gotoStep(2)">Next: Subjects →</button></div>
+          <div class="fc-footer"><button class="btn btn-primary" onclick="gotoStep(2)">Next: Course Subjects →</button></div>
         </div>
 
         <!-- Step 2 -->
@@ -386,31 +429,42 @@
           <div class="fc-header">
             <div class="fc-icon">📚</div>
             <div>
-              <h2 class="fc-title">Subjects</h2>
-              <p class="fc-sub">Set how many periods per week each subject requires.</p>
+              <h2 class="fc-title">Course Subjects & Labs</h2>
+              <p class="fc-sub">Define theoretical lectures, practical lab sessions, codes, and credit hours.</p>
             </div>
           </div>
-          <div class="list-header"><span style="flex:2">Subject Name</span><span
-              style="flex:1;text-align:center">Periods/Week</span><span style="width:40px"></span></div>
+          <div class="list-header">
+            <span style="flex:1">Code</span>
+            <span style="flex:2.2">Subject Title</span>
+            <span style="flex:1.5">Type</span>
+            <span style="flex:1;text-align:center">Hours/Wk</span>
+            <span style="flex:1;text-align:center">Credits</span>
+            <span style="width:40px"></span>
+          </div>
           <div id="subjectList"></div>
-          <button class="btn-add" onclick="addSubject()">+ Add Subject</button>
+          <button class="btn-add" onclick="addSubject()">+ Add Course Subject</button>
           <div class="fc-footer"><button class="btn btn-ghost" onclick="gotoStep(1)">← Back</button><button
-              class="btn btn-primary" onclick="gotoStep(3)">Next: Teachers →</button></div>
+              class="btn btn-primary" onclick="gotoStep(3)">Next: Faculty →</button></div>
         </div>
 
         <!-- Step 3 -->
         <div class="form-card step-panel" id="step3">
           <div class="fc-header">
-            <div class="fc-icon">👩‍🏫</div>
+            <div class="fc-icon">👨‍🏫</div>
             <div>
-              <h2 class="fc-title">Teachers</h2>
-              <p class="fc-sub">Assign one teacher per subject.</p>
+              <h2 class="fc-title">Faculty & Professors</h2>
+              <p class="fc-sub">Assign professors with designations and subject specializations.</p>
             </div>
           </div>
-          <div class="list-header"><span style="flex:2">Teacher Name</span><span style="flex:2">Subject</span><span
-              style="width:40px"></span></div>
+          <div class="list-header">
+            <span style="flex:2">Faculty Name</span>
+            <span style="flex:1.8">Designation</span>
+            <span style="flex:2">Assigned Subject</span>
+            <span style="flex:1.5">Mobile Phone (SMS)</span>
+            <span style="width:40px"></span>
+          </div>
           <div id="teacherList"></div>
-          <button class="btn-add" onclick="addTeacher()">+ Add Teacher</button>
+          <button class="btn-add" onclick="addTeacher()">+ Add Professor / Faculty</button>
           <div class="fc-footer"><button class="btn btn-ghost" onclick="gotoStep(2)">← Back</button><button
               class="btn btn-primary" onclick="gotoStep(4)">Next: Slots &amp; Breaks →</button></div>
         </div>
@@ -420,53 +474,212 @@
           <div class="fc-header">
             <div class="fc-icon">⏰</div>
             <div>
-              <h2 class="fc-title">Time Slots &amp; Breaks</h2>
-              <p class="fc-sub">Define periods and breaks for your school day.</p>
+              <h2 class="fc-title">Time Schedule & Recess</h2>
+              <p class="fc-sub">Configure daily lecture hours and lunch / tea breaks.</p>
             </div>
           </div>
-          <div class="sec-title">📋 Periods</div>
+          <div class="sec-title">📋 Period Slots</div>
           <div id="slotList"></div>
-          <button class="btn-add" onclick="addSlot()">+ Add Period</button>
-          <div class="sec-title" style="margin-top:24px">☕ Breaks</div>
+          <button class="btn-add" onclick="addSlot()">+ Add Time Slot</button>
+          <div class="sec-title" style="margin-top:24px">☕ Breaks & Recess</div>
           <div id="breakList"></div>
           <button class="btn-add btn-add-break" onclick="addBreak()">+ Add Break</button>
           <div class="fc-footer">
             <button class="btn btn-ghost" onclick="gotoStep(3)">← Back</button>
-            <button class="btn btn-generate" onclick="generate()">⚡ Generate Timetable!</button>
+            <button class="btn btn-generate" onclick="generate()">⚡ Generate College Schedule!</button>
           </div>
         </div>
 
         <!-- Loading -->
         <div class="form-card step-panel loading-panel" id="stepLoading" style="display:none">
           <div class="big-loader"></div>
-          <h2 style="color:#2563eb;margin:24px 0 8px">Generating Timetable…</h2>
-          <p style="color:#64748b">Building your perfect schedule ⚡</p>
+          <h2 style="color:#2563eb;margin:24px 0 8px">Generating College Timetable Matrix…</h2>
+          <p style="color:#64748b">Allocating lecture halls, labs, faculty schedules, and batch splits ⚡</p>
         </div>
 
-        <!-- Output -->
+        <!-- Output (NEW MULTI-VIEW ENGINE) -->
         <div id="stepOutput" class="step-panel" style="display:none">
+          <!-- Top Control Header -->
           <div class="output-top-bar">
             <div>
               <h2 id="outTitle" class="out-title"></h2>
               <p id="outSub" class="out-sub"></p>
             </div>
             <div class="output-actions">
-              <button class="btn btn-ghost" onclick="resetAll()">↺ New</button>
-              <button class="btn btn-save" id="btnSave" onclick="saveTimetable()">💾 Save</button>
-              <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+              <button class="btn btn-ghost" onclick="resetAll()">↺ Configure</button>
+              <button class="btn btn-save" id="btnSave" onclick="saveTimetable()">💾 Save Cloud</button>
+              <button class="btn btn-primary" onclick="window.print()">🖨️ Official Print / PDF</button>
             </div>
           </div>
-          <div class="form-card" style="margin-bottom:20px">
-            <h3 class="panel-title">📊 Subject Load per Week</h3>
-            <div class="load-grid" id="loadGrid"></div>
+
+          <!-- Live Lecture & Lab Reminder Banner -->
+          <div class="reminder-banner" id="reminderBanner">
+            <div class="rb-left">
+              <div class="reminder-pulse"></div>
+              <div>
+                <div class="rb-title" id="rbTitle">⏰ LIVE REMINDER: CS501 Algorithms in Room 301 · Starts in 15 mins</div>
+                <div class="rb-sub" id="rbSub">Instructor: Dr. A. K. Sharma | Student Mode (FE - Div A)</div>
+              </div>
+            </div>
+            <div class="rb-right">
+              <button class="role-toggle-btn" id="roleBtn" onclick="toggleUserRole()">👤 Role: Student Mode</button>
+              <button class="role-toggle-btn" style="background:#4f46e5;color:#fff;border:none" onclick="testReminderAlert()">🔔 Test Alert Sound</button>
+            </div>
           </div>
+
+          <!-- Official College Header Banner for Print & View -->
+          <div class="official-college-header">
+            <div class="och-brand">
+              <div class="och-logo">🏛️</div>
+              <div>
+                <h1 class="och-name" id="ochName">INDIAN INSTITUTE OF TECHNOLOGY & MANAGEMENT</h1>
+                <div class="och-dept" id="ochDept">DEPARTMENT OF COMPUTER ENGINEERING</div>
+                <div class="och-meta" id="ochMeta">ACADEMIC TIMETABLE · SEMESTER V (2025-26)</div>
+              </div>
+            </div>
+            <div class="och-badge">OFFICIAL SCHEDULE</div>
+          </div>
+
+          <!-- Multi-View Navigation Tabs -->
+          <div class="view-switcher-bar">
+            <button class="view-btn active" id="viewBtn-student" onclick="switchOutputView('student')">
+              <span>🎓</span> Student Class View
+            </button>
+            <button class="view-btn" id="viewBtn-faculty" onclick="switchOutputView('faculty')">
+              <span>👨‍🏫</span> Faculty Master Schedule
+            </button>
+            <button class="view-btn" id="viewBtn-room" onclick="switchOutputView('room')">
+              <span>🔬</span> Lab & Room Occupancy
+            </button>
+            <button class="view-btn" id="viewBtn-analytics" onclick="switchOutputView('analytics')">
+              <span>📊</span> Workload & Credit Analytics
+            </button>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="output-filter-toolbar">
+            <div class="oft-left" id="oftControls">
+              <!-- Dynamically populated per view mode -->
+            </div>
+            <div class="oft-right">
+              <input type="text" id="ttSearch" class="field-input search-box" placeholder="🔍 Search teacher, subject, room..." oninput="applyOutputSearch()">
+            </div>
+          </div>
+
+          <!-- VIEW CONTAINER 1: Student Class View -->
+          <div id="viewContainer-student" class="view-container active">
+            <div class="form-card">
+              <div class="div-tabs" id="divTabs"></div>
+              <div class="sub-header-bar">
+                <span class="room-badge" id="roomInfo">🏢 Room 301</span>
+                <span class="badge-pill" id="batchInfo">👥 Batches: B1, B2, B3</span>
+              </div>
+              <div class="tt-scroll">
+                <table id="ttTable" class="tt-table college-tt-table"></table>
+              </div>
+              <p class="scroll-hint">💡 Click any class cell for detailed subject & faculty info card.</p>
+            </div>
+          </div>
+
+          <!-- VIEW CONTAINER 2: Faculty Master Schedule View -->
+          <div id="viewContainer-faculty" class="view-container" style="display:none">
+            <div class="form-card">
+              <div class="faculty-select-bar" style="justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <label>Select Professor:</label>
+                  <select id="facultySelect" class="field-input" onchange="renderFacultySchedule(this.value)">
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <button class="btn btn-primary" onclick="sendSelectedTeacherSMS()" style="background:#10b981;border:none">📱 Send SMS to Teacher</button>
+                  <button class="btn btn-primary" onclick="sendBulkSMS()" style="background:#4f46e5;border:none">🚀 Dispatch SMS to All Teachers</button>
+                </div>
+              </div>
+              <div id="facultyScheduleWrap" class="tt-scroll">
+                <!-- Faculty table rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW CONTAINER 3: Lab & Room Occupancy Matrix -->
+          <div id="viewContainer-room" class="view-container" style="display:none">
+            <div class="form-card">
+              <div class="faculty-select-bar">
+                <label>Select Room / Lab:</label>
+                <select id="roomSelect" class="field-input" onchange="renderRoomSchedule(this.value)">
+                  <!-- Dynamically populated -->
+                </select>
+              </div>
+              <div id="roomScheduleWrap" class="tt-scroll">
+                <!-- Room table rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW CONTAINER 4: Workload & Credit Analytics -->
+          <div id="viewContainer-analytics" class="view-container" style="display:none">
+            <div class="analytics-grid">
+              <div class="form-card">
+                <h3 class="panel-title">📚 Course Subject Load & Credits</h3>
+                <div class="load-grid" id="loadGrid"></div>
+              </div>
+              <div class="form-card">
+                <h3 class="panel-title">👨‍🏫 Faculty Weekly Teaching Workload</h3>
+                <div id="facultyWorkloadBars" class="workload-list"></div>
+              </div>
+              <div class="form-card full-width">
+                <h3 class="panel-title">⚡ Schedule Health & Conflict Diagnostics</h3>
+                <div id="diagnosticsList" class="diag-list"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══ AI ASSISTANT PAGE ════════════════════════════════ -->
+      <section id="page-ai" class="page">
+        <div class="page-header" style="background:linear-gradient(135deg,#4f46e5 0%,#6366f1 100%)">
+          <div class="page-header-content">
+            <div class="ph-icon">🤖</div>
+            <div>
+              <h1 class="ph-title">Campus AI Assistant</h1>
+              <p class="ph-sub">Smart AI Helper for Students, Faculty & Department Head Scheduling.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="max-width:900px;margin:30px auto;padding:0 20px">
           <div class="form-card">
-            <div class="div-tabs" id="divTabs"></div>
-            <div class="room-badge" id="roomInfo"></div>
-            <div class="tt-scroll">
-              <table id="ttTable" class="tt-table"></table>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #e2e8f0">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="font-size:28px">🤖</span>
+                <div>
+                  <h3 style="margin:0;color:#1e1b4b;font-size:18px">Timetable & Schedule AI Bot</h3>
+                  <span style="font-size:12px;color:#10b981;font-weight:600">🟢 Online & Connected to Timetable Data</span>
+                </div>
+              </div>
+              <button class="role-toggle-btn" id="aiPageRoleBtn" onclick="toggleUserRole()">👤 Role: Student Mode</button>
             </div>
-            <p class="scroll-hint">← Swipe to see all days →</p>
+
+            <div id="aiPageChatBody" class="ai-chat-body" style="height:380px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:16px">
+              <div class="ai-msg ai-msg-bot">
+                👋 Hello! I am your <strong>College AI Assistant</strong>. Ask me anything about class timetables, upcoming lectures, room locations, or professor schedules!
+              </div>
+            </div>
+
+            <div class="ai-chips-wrap" style="border:none;padding:0 0 16px">
+              <button class="ai-chip-btn" onclick="sendPageAIChip('What is my next lecture?')">📍 Next Lecture</button>
+              <button class="ai-chip-btn" onclick="sendPageAIChip('Where is my OS Lab?')">🔬 OS Lab Room</button>
+              <button class="ai-chip-btn" onclick="sendPageAIChip('Who teaches Algorithms?')">👨‍🏫 Algorithms Prof</button>
+              <button class="ai-chip-btn" onclick="sendPageAIChip('Show teacher free slots')">☕ Free Slots</button>
+            </div>
+
+            <div class="ai-input-wrap" style="border:1px solid #cbd5e1;border-radius:24px;padding:6px 12px">
+              <input type="text" id="aiPageInput" class="ai-input" style="border:none;outline:none" placeholder="Ask AI Assistant anything..." onkeydown="if(event.key==='Enter') sendPageAIMessage()">
+              <button class="ai-send-btn" onclick="sendPageAIMessage()">➔</button>
+            </div>
           </div>
         </div>
       </section>
@@ -595,6 +808,91 @@
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+
+  <!-- Interactive Slot Inspector Modal -->
+  <div class="modal-overlay" id="slotModal" style="display:none" onclick="if(event.target===this) closeSlotModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" id="mBadge">LECTURE</span>
+          <h3 id="mTitle" class="modal-title">Subject Title</h3>
+        </div>
+        <button class="modal-close" onclick="closeSlotModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-row">
+          <span class="m-icon">🏷️</span>
+          <div><strong>Subject Code:</strong> <span id="mCode">CS501</span></div>
+        </div>
+        <div class="modal-info-row">
+          <span class="m-icon">👨‍🏫</span>
+          <div><strong>Faculty / Instructor:</strong> <span id="mTeacher">Dr. A. K. Sharma</span> (<span id="mDesig">HOD & Professor</span>)</div>
+        </div>
+        <div class="modal-info-row">
+          <span class="m-icon">🏫</span>
+          <div><strong>Location / Room:</strong> <span id="mRoom">Lecture Hall 301</span></div>
+        </div>
+        <div class="modal-info-row">
+          <span class="m-icon">⏱️</span>
+          <div><strong>Time Duration:</strong> <span id="mTime">08:00 – 08:45 AM</span></div>
+        </div>
+        <div class="modal-info-row" id="mBatchRow">
+          <span class="m-icon">👥</span>
+          <div><strong>Practical Batches:</strong> <span id="mBatch">B1, B2, B3 Split</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeSlotModal()">Close</button>
+      </div>
+    </div>
+  <!-- AI Campus Assistant FAB Button -->
+  <button class="ai-fab" id="aiFab" onclick="toggleAIChat()">
+    <span style="font-size:18px">🤖</span>
+    <span>Campus AI Bot</span>
+  </button>
+
+  <!-- AI Assistant Chat Drawer -->
+  <div class="ai-chat-drawer" id="aiChatDrawer" style="display:none">
+    <div class="ai-chat-header">
+      <div>
+        <div class="ai-header-title">🤖 Timetable AI Assistant</div>
+        <div class="ai-header-sub">Ask about lectures, rooms, faculty & free slots</div>
+      </div>
+      <button class="modal-close" onclick="toggleAIChat()">✕</button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="ai-msg ai-msg-bot">
+        👋 Hello! I am your <strong>College AI Assistant</strong>. Ask me anything about your class timetable, room locations, or faculty schedules!
+      </div>
+    </div>
+    <div class="ai-chips-wrap">
+      <button class="ai-chip-btn" onclick="sendQuickAIChip('What is my next lecture?')">📍 Next Lecture</button>
+      <button class="ai-chip-btn" onclick="sendQuickAIChip('Where is my OS Lab?')">🔬 OS Lab Room</button>
+      <button class="ai-chip-btn" onclick="sendQuickAIChip('Who teaches Algorithms?')">👨‍🏫 Algorithms Prof</button>
+      <button class="ai-chip-btn" onclick="sendQuickAIChip('Show teacher free slots')">☕ Free Slots</button>
+    </div>
+    <div class="ai-input-wrap">
+      <input type="text" id="aiInput" class="ai-input" placeholder="Ask AI Assistant..." onkeydown="if(event.key==='Enter') sendAIMessage()">
+      <button class="ai-send-btn" onclick="sendAIMessage()">➔</button>
+    </div>
+  <!-- SMS Delivery Logs Modal -->
+  <div class="modal-overlay" id="smsModal" style="display:none" onclick="if(event.target===this) closeSMSModal()">
+    <div class="modal-card" style="max-width:560px">
+      <div class="modal-header" style="background:linear-gradient(135deg,#059669,#10b981)">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" style="background:#047857">LIVE SMS GATEWAY</span>
+          <h3 class="modal-title">📱 Teacher SMS Dispatch Logs</h3>
+        </div>
+        <button class="modal-close" onclick="closeSMSModal()">✕</button>
+      </div>
+      <div class="modal-body" id="smsLogsBody">
+        <!-- Live logs populated dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeSMSModal()">Close Logs</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

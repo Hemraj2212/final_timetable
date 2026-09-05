@@ -38,6 +38,7 @@ app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/timetables', require('./routes/timetable.routes'));
 app.use('/api/subjects', require('./routes/subject.routes'));
 app.use('/api/teachers', require('./routes/teacher.routes'));
+app.use('/api/notifications', require('./routes/notification.routes'));
 
 // ─── Health ────────────────────────────
 app.get('/api/health', (req, res) => {

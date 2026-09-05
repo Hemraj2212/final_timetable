@@ -16,15 +16,28 @@ const BreakSchema = new mongoose.Schema({
 const TimetableSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   institutionName: { type: String, required: [true, 'Institution name is required'], trim: true },
-  institutionType: { type: String, enum: ['School', 'College'], default: 'School' },
+  institutionType: { type: String, enum: ['School', 'College'], default: 'College' },
+  department: { type: String, default: 'Computer Engineering' },
+  semester: { type: String, default: 'Semester V' },
   academicYear: { type: String, default: '2025-26' },
   workingDays: { type: Number, default: 6 },
   numClasses: { type: Number, default: 3 },
   numDivisions: { type: Number, default: 2 },
-  studentsPerDiv: { type: Number, default: 40 },
-  startingRoom: { type: Number, default: 101 },
-  subjects: [{ name: String, periodsPerWeek: Number }],
-  teachers: [{ name: String, subject: String }],
+  numBatchesPerDiv: { type: Number, default: 3 },
+  studentsPerDiv: { type: Number, default: 60 },
+  startingRoom: { type: Number, default: 301 },
+  subjects: [{
+    code: String,
+    name: String,
+    type: { type: String, enum: ['Lecture', 'Practical Lab', 'Tutorial'], default: 'Lecture' },
+    periodsPerWeek: Number,
+    credits: Number
+  }],
+  teachers: [{
+    name: String,
+    designation: String,
+    subject: String
+  }],
   slots: [SlotSchema],
   breaks: [BreakSchema],
   generatedData: { type: mongoose.Schema.Types.Mixed },

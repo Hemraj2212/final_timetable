@@ -9,7 +9,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - mongo-data:/data/db
+      - ./db-data:/data/db
     networks:
       - timetable-network
 
@@ -21,7 +21,7 @@ services:
     container_name: timetable_backend
     restart: always
     ports:
-      - "5000:5000"
+      - "5001:5000"
     environment:
       - NODE_ENV=development
       - PORT=5000
@@ -48,10 +48,21 @@ services:
     depends_on:
       - backend
 
-# ─── Volumes ────────────────────────────────────────────────
-volumes:
-  mongo-data:
-    driver: local
+  # ─── Database Viewer (Mongo Express) ──────────────────────
+  mongo-express:
+    image: mongo-express:1.0.2-20
+    container_name: timetable_mongo_express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_MONGODB_PORT=27017
+      - ME_CONFIG_MONGODB_ENABLE_ADMIN=true
+    networks:
+      - timetable-network
+    depends_on:
+      - mongo
 
 # ─── Networks ───────────────────────────────────────────────
 networks:

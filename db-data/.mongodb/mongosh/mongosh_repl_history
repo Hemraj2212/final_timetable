@@ -1,0 +1,32 @@
+exit 
+db.users.find().pretty()
+show collections
+use timetabledb
+show dbs
+db.users.find().pretty()
+show collections
+use timetabledb
+show dbs
+ls
+show collections
+show collection 
+use users 
+cd ..
+show collections
+use teacher
+show collections
+ls
+use timetabledb
+db timetabledb
+show timetabledb
+show timetablesdb
+show dbs
+show collections
+timetables
+cd timetables
+show collections
+use timetabledb
+cat
+ls 
+show collections 
+show dbs 
